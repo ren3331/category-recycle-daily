@@ -1,0 +1,509 @@
+{
+  "lastUpdate": "2026-06-16T22:00:00+08:00",
+  "reports": [
+    {
+      "date": "2026-06-16",
+      "weekday": "周二",
+      "label": "618核心期",
+      "categories": {
+        "game": {
+          "icon": "🎮",
+          "name": "游戏机",
+          "highlight": "best",
+          "highlightText": "⬆ 最利好",
+          "items": [
+            {
+              "tag": "green",
+              "title": "PS5、Switch 2 官方涨价",
+              "desc": "任天堂5月8日宣布 Switch 2 涨价政策，维持供不应求；PS5 进入生命周期后半程价格坚挺。主机涨价直接提升二手回收价值。",
+              "date": "6月6日",
+              "source": "中国经营网 / 新浪财经",
+              "url": "https://www.cb.com.cn/index/show/bzyc/cv/cv135283131643",
+              "credibility": "high"
+            },
+            {
+              "tag": "green",
+              "title": "618 游戏机不打价格战，三巨头集体缺席降价",
+              "desc": "索尼、微软、任天堂均未对主机开展 618 官方促销，仅配件和游戏有折扣。无新机降价压力，二手价格有强力支撑。",
+              "date": "6月1日",
+              "source": "搜狐 / 新浪",
+              "url": "",
+              "credibility": "high"
+            },
+            {
+              "tag": "yellow",
+              "title": "Switch 初代十年仍年销 380 万台",
+              "desc": "截至 2026 年 3 月，初代 Switch 发售满十年，全年销量仍达 380 万台。存量市场庞大，二手流通活跃。",
+              "date": "截至3月",
+              "source": "新浪财经",
+              "url": "",
+              "credibility": "high"
+            }
+          ]
+        },
+        "camera": {
+          "icon": "📷",
+          "name": "摄影器材",
+          "highlight": "worst",
+          "highlightText": "⬇ 严重分化",
+          "items": [
+            {
+              "tag": "red",
+              "title": "单反相机价值体系崩塌：5D4 保值率仅 20%",
+              "desc": "佳能 5D4 回收价跌至 3500-4500 元（首发 19999 元）；尼康 D850 仅 28% 保值率。2026 Q1 单反出货量同比腰斩。",
+              "date": "5-6月",
+              "source": "CIPA / 百家号",
+              "url": "",
+              "credibility": "mid"
+            },
+            {
+              "tag": "green",
+              "title": "无反镜头保值率 68%，特殊焦段供不应求",
+              "desc": "无反镜头整体保值率 65%-72%，远高于单反镜头 20%-40%。索尼 E 卡口特殊焦段镜头二手价格坚挺。",
+              "date": "2026年",
+              "source": "CIPA / 什么值得买",
+              "url": "",
+              "credibility": "mid"
+            },
+            {
+              "tag": "yellow",
+              "title": "索尼 A7R VI 发布，AI 对焦 + 计算摄影成新标杆",
+              "desc": "搭载 BIONZ XR2 处理器，AI 对焦深度融合计算摄影。高端新机定价维持高位，对索尼旧款残值有锚定支撑。",
+              "date": "2026年",
+              "source": "腾讯新闻 / 新浪",
+              "url": "",
+              "credibility": "high"
+            },
+            {
+              "tag": "green",
+              "title": "佳能 EOS R6 Mark III 上市即热销",
+              "desc": "新品热销且定价高，对同品牌旧款无反机身残值形成支撑。",
+              "date": "2026年",
+              "source": "行业数据",
+              "url": "",
+              "credibility": "mid"
+            }
+          ]
+        },
+        "phone": {
+          "icon": "📱",
+          "name": "手机",
+          "highlight": null,
+          "highlightText": null,
+          "items": [
+            {
+              "tag": "red",
+              "title": "618 国补启动，手机品类三重优惠叠加",
+              "desc": "6月16日20:00 - 6月18日24:00，国补15% + 平台券 + 以旧换新，单件最高补贴500元。新机大幅降价短期压低二手需求。",
+              "date": "6月16-18日",
+              "source": "京东 / 天猫官方",
+              "url": "",
+              "credibility": "high"
+            },
+            {
+              "tag": "green",
+              "title": "部分旧机型回收价逆势上涨",
+              "desc": "受 AI 芯片产能挤占、换机周期延长至43个月等影响，iPhone 14系列、华为 Mate 50系列回收价结构性上涨。",
+              "date": "6月",
+              "source": "什么值得买",
+              "url": "",
+              "credibility": "mid"
+            },
+            {
+              "tag": "yellow",
+              "title": "全球手机出货量预计下降 8.4%",
+              "desc": "Gartner 预测2026年全球出货量下降8.4%，IDC预测降幅12.9%。市场萎缩但换机周期拉长，双向影响。",
+              "date": "2026年",
+              "source": "36氪转引 Gartner / IDC",
+              "url": "",
+              "credibility": "high"
+            },
+            {
+              "tag": "yellow",
+              "title": "魅族退出手机市场，荣耀涨价，vivo换帅",
+              "desc": "行业格局变动：魅族确认退出手机业务；荣耀主力机型上调售价；vivo完成换帅。荣耀涨价利好其旧机回收。",
+              "date": "2026年",
+              "source": "36氪",
+              "url": "",
+              "credibility": "high"
+            }
+          ]
+        },
+        "tablet": {
+          "icon": "📋",
+          "name": "平板电脑",
+          "highlight": null,
+          "highlightText": null,
+          "items": [
+            {
+              "tag": "red",
+              "title": "6月三款重磅平板新品集中发布",
+              "desc": "华为 MatePad Pro Max（生产力旗舰）、联想拯救者 Y900（游戏性能）、一加平板3 Pro同期发布；OPPO Pad 6于6月3日首销（国补后2804元起）。密集上市加剧旧款贬值。",
+              "date": "6月",
+              "source": "百度文库 / 中关村在线",
+              "url": "",
+              "credibility": "mid"
+            },
+            {
+              "tag": "red",
+              "title": "618 平板集体降价",
+              "desc": "多款2026年度热销平板迎来历史调价，部分爆款直降数百至千元。新机降价全面压低二手平板回收价。",
+              "date": "6月16-18日",
+              "source": "知乎 / 什么值得买",
+              "url": "",
+              "credibility": "high"
+            }
+          ]
+        },
+        "laptop": {
+          "icon": "💻",
+          "name": "笔记本",
+          "highlight": null,
+          "highlightText": null,
+          "items": [
+            {
+              "tag": "red",
+              "title": "618 笔记本全价位段降价",
+              "desc": "覆盖轻薄本与游戏本，惠普、华硕、联想、荣耀、ROG、机械革命等多品牌参与。新机促销全面压低二手回收价。",
+              "date": "6月16-18日",
+              "source": "什么值得买",
+              "url": "",
+              "credibility": "high"
+            },
+            {
+              "tag": "red",
+              "title": "苹果 MacBook Neo 发布，入门价 4599元冲击二手市场",
+              "desc": "首款搭载 A18 Pro 芯片的入门级 MacBook，仅4599元起。超低价新 MacBook 冲击二手 Mac 市场，尤其是 Intel 旧款。",
+              "date": "3月（持续影响）",
+              "source": "太平洋科技",
+              "url": "",
+              "credibility": "high"
+            }
+          ]
+        },
+        "earphone": {
+          "icon": "🎧",
+          "name": "耳机",
+          "highlight": null,
+          "highlightText": null,
+          "items": [
+            {
+              "tag": "yellow",
+              "title": "2026上半年耳机市场竞争白热化，TOP10榜单出炉",
+              "desc": "中关村在线发布6月耳机综合排行榜，涵盖降噪/音质/续航多维度。TWS市场百元至旗舰价位均有新品。",
+              "date": "6月",
+              "source": "中关村在线",
+              "url": "",
+              "credibility": "high"
+            },
+            {
+              "tag": "yellow",
+              "title": "5月多款2026新款耳机发布",
+              "desc": "涵盖百元入门到旗舰价位5款机型，聚焦主动降噪和续航升级。耳机品类迭代快但单价低，回收市场关注度不高。",
+              "date": "5月",
+              "source": "什么值得买",
+              "url": "",
+              "credibility": "mid"
+            }
+          ]
+        },
+        "watch": {
+          "icon": "⌚",
+          "name": "智能手表",
+          "highlight": null,
+          "highlightText": null,
+          "items": [
+            {
+              "tag": "yellow",
+              "title": "荣耀手表 6 Plus 6月热推",
+              "desc": "荣耀手表6 Plus成为6月最受关注的智能手表新品之一。单一新品对整体回收市场影响有限。",
+              "date": "6月11日",
+              "source": "CSDN",
+              "url": "",
+              "credibility": "mid"
+            },
+            {
+              "tag": "yellow",
+              "title": "Apple Watch与华为手表新品对决，国补后1200元起",
+              "desc": "华为和苹果持续推新，国补加持下最低1200元起。新机价格下探可能压低二手智能手表回收价。",
+              "date": "上半年",
+              "source": "新浪 / 腾讯新闻",
+              "url": "",
+              "credibility": "high"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "date": "2026-06-16",
+      "weekday": "周二",
+      "label": "618收官48h",
+      "categories": {
+        "phone": {
+          "icon": "📱",
+          "name": "手机",
+          "highlight": "worst",
+          "highlightText": "⬇ 严重利空",
+          "items": [
+            {
+              "tag": "red",
+              "title": "618 终极 48 小时开闸，国补 + 平台券 + 以旧换新三重叠加",
+              "desc": "6月16日 20:00 — 6月18日 24:00，625 亿国补最后一轮放量，平台红包三倍加码。苹果、华为、小米等品牌部分机型叠加国补后直降 2000 元。新机价格历史低位。",
+              "date": "6月16-18日",
+              "source": "腾讯新闻 / 新浪财经",
+              "url": "https://news.qq.com/rain/a/20260614A03LWO00",
+              "credibility": "high"
+            },
+            {
+              "tag": "yellow",
+              "title": "iPhone 17 系列霸榜 618 销量 TOP10 冠亚季",
+              "desc": "iPhone 17 系列包揽京东 618 手机销量榜前三，国产机型占据 7 席（荣耀/iQOO/红米），华为仅一款进前十。高端 iPhone 销量高对旧款残值有支撑。",
+              "date": "5月19日",
+              "source": "网易",
+              "url": "https://m.163.com/dy/article/KT9N0ED50530RMN7.html",
+              "credibility": "high"
+            },
+            {
+              "tag": "green",
+              "title": "中高端旧机回收价结构性上涨",
+              "desc": "受 AI 芯片产能挤占、换机周期延长至43个月等影响，iPhone 14 系列、华为 Mate 50 系列、小米 13 系列回收价结构性上涨。",
+              "date": "6月",
+              "source": "什么值得买",
+              "url": "",
+              "credibility": "mid"
+            },
+            {
+              "tag": "yellow",
+              "title": "行业格局变动：魅族退场、荣耀涨价、vivo换帅",
+              "desc": "魅族确认退出手机业务；荣耀主力机型上调售价；vivo 完成换帅并立项 Vlog 相机。荣耀涨价利好其旧机回收。",
+              "date": "2026年",
+              "source": "36氪",
+              "url": "https://www.36kr.com/p/3705612084032009",
+              "credibility": "high"
+            }
+          ]
+        },
+        "tablet": {
+          "icon": "📋",
+          "name": "平板电脑",
+          "highlight": null,
+          "highlightText": null,
+          "items": [
+            {
+              "tag": "red",
+              "title": "6月三款重磅平板新品集中发布",
+              "desc": "华为 MatePad Pro Max（6月1日发布，生产力旗舰）、联想拯救者 Y900（游戏性能）、一加平板 3 Pro 同期发布；OPPO Pad 6 于 6月3日首销（国补后 2804 元起）。新品密集上市加剧旧款贬值。",
+              "date": "6月",
+              "source": "知乎 / 中关村在线",
+              "url": "https://www.zhihu.com/tardis/zm/art/514303258",
+              "credibility": "high"
+            },
+            {
+              "tag": "red",
+              "title": "京东 618 平板集体降价",
+              "desc": "多款 2026 年度热销平板迎来历史调价，部分爆款直降数百至千元。新机降价全面压低二手平板回收价。",
+              "date": "6月16-18日",
+              "source": "知乎",
+              "url": "",
+              "credibility": "mid"
+            },
+            {
+              "tag": "yellow",
+              "title": "华为下半年推小尺寸平板",
+              "desc": "数码博主透露华为计划于今年下半年推出一款全新小尺寸平板电脑。对当前回收市场影响有限。",
+              "date": "6月7日",
+              "source": "中关村在线",
+              "url": "https://pad.zol.com.cn/more/3_3026.shtml",
+              "credibility": "mid"
+            }
+          ]
+        },
+        "laptop": {
+          "icon": "💻",
+          "name": "笔记本",
+          "highlight": "worst",
+          "highlightText": "⬇ 全面利空",
+          "items": [
+            {
+              "tag": "red",
+              "title": "618 笔记本全价位段降价（终极 48 小时）",
+              "desc": "6月16-18日，惠普/华硕/联想/荣耀/ROG/机械革命等品牌笔记本叠加国补、平台券、品牌让利三重优惠，部分爆款跌至历史冰点价。",
+              "date": "6月16-18日",
+              "source": "什么值得买 / 腾讯新闻",
+              "url": "https://post.smzdm.com/p/arze44mz/",
+              "credibility": "high"
+            },
+            {
+              "tag": "red",
+              "title": "苹果 MacBook Neo 持续冲击二手 Mac 市场",
+              "desc": "首款搭载 A18 Pro 芯片的入门级 MacBook，售价 4599 元起，采用手机芯片取代传统 M 系列。超低价 MacBook 冲击二手 Mac 市场，尤其是 Intel 旧款 MacBook。",
+              "date": "3月（持续影响）",
+              "source": "太平洋科技",
+              "url": "",
+              "credibility": "high"
+            },
+            {
+              "tag": "yellow",
+              "title": "厂商嘴上喊涨，618 实打实降价",
+              "desc": "凤凰网科技评论指出，年初手机和电脑厂商纷纷预告涨价，但到 618 又集体大幅降价促销。舆论层面不利于回收价预期。",
+              "date": "6月15日",
+              "source": "凤凰网",
+              "url": "https://tech.ifeng.com/c/8ty4sVEDyAw",
+              "credibility": "high"
+            }
+          ]
+        },
+        "game": {
+          "icon": "🎮",
+          "name": "游戏机",
+          "highlight": "best",
+          "highlightText": "⬆ 最利好",
+          "items": [
+            {
+              "tag": "green",
+              "title": "四厂商集体涨价：PS5/Switch 2/Xbox/Steam Deck 全线调价",
+              "desc": "索尼、微软、任天堂、Valve 先后宣布上调 PS5、Xbox Series X/S、Switch 2、Steam Deck 等游戏硬件价格。新机涨价直接提升二手回收价值。",
+              "date": "6月6日",
+              "source": "腾讯新闻 / 新浪财经",
+              "url": "https://news.qq.com/rain/a/20260606A01HMJ00",
+              "credibility": "high"
+            },
+            {
+              "tag": "green",
+              "title": "618 游戏机不打价格战，三巨头集体缺席降价",
+              "desc": "索尼、微软、任天堂均未对主机产品开展 618 官方促销，仅配件和游戏软件有折扣。无新机降价压力，二手价格强力支撑。",
+              "date": "6月1日",
+              "source": "腾讯新闻",
+              "url": "https://news.qq.com/rain/a/20260601A06LVL00",
+              "credibility": "high"
+            },
+            {
+              "tag": "yellow",
+              "title": "Switch 2 累计销量 1986 万台，软件 4871 万份",
+              "desc": "任天堂财报披露截至 2026 年 3 月 31 日财年 Switch 2 主机销量 1986 万台，软件 4871 万份。Switch 2 持续热销，二手流通活跃。",
+              "date": "截至3月",
+              "source": "腾讯新闻",
+              "url": "https://news.qq.com/rain/a/20260601A06LVL00",
+              "credibility": "high"
+            },
+            {
+              "tag": "yellow",
+              "title": "索尼预警：PS5 进入生命周期后段，2026 财年销量将继续下滑",
+              "desc": "截至 2026 年 3 月，PS5 全球累计出货 9370 万台，较 PS4 同期低 42%；索尼官方预计 2026 财年硬件销量进一步下滑。后期阶段对二手价格是利好（新品停产预期）。",
+              "date": "5月",
+              "source": "头条 / 新浪财经",
+              "url": "",
+              "credibility": "high"
+            }
+          ]
+        },
+        "earphone": {
+          "icon": "🎧",
+          "name": "耳机",
+          "highlight": null,
+          "highlightText": null,
+          "items": [
+            {
+              "tag": "yellow",
+              "title": "华为 6月全场景发布会：FreeClip 2 典藏版耳夹耳机",
+              "desc": "华为 nova 16 系列及全场景新品发布会一口气推出 7 大品类新品，包括 FreeClip 2 典藏版耳夹耳机。单一新品发布对回收市场影响有限。",
+              "date": "6月1日",
+              "source": "华为官网",
+              "url": "https://consumer.huawei.com/cn/press/events/",
+              "credibility": "high"
+            },
+            {
+              "tag": "yellow",
+              "title": "2026 上半年耳机市场竞争白热化",
+              "desc": "TWS 市场百元至旗舰价位均有新品，中关村在线发布 6 月耳机综合排行榜 TOP10。耳机回收市场体量小，价格影响有限。",
+              "date": "6月",
+              "source": "中关村在线",
+              "url": "",
+              "credibility": "high"
+            }
+          ]
+        },
+        "watch": {
+          "icon": "⌚",
+          "name": "智能手表",
+          "highlight": null,
+          "highlightText": null,
+          "items": [
+            {
+              "tag": "yellow",
+              "title": "全球智能手表出货突破 2.8 亿台，中国占比超 35%",
+              "desc": "2026 年智能手表市场进入高度细分与功能专业化阶段，全球出货量突破 2.8 亿台，中国市场占比超过 35%。存量持续扩大，二手流通基础好。",
+              "date": "2026年",
+              "source": "新浪 / 搜狐",
+              "url": "https://k.sina.cn/article_7857141524_1d452771401902xogs.html",
+              "credibility": "high"
+            },
+            {
+              "tag": "yellow",
+              "title": "华为 6月全场景发布会：儿童智能手表、专业运动腕表",
+              "desc": "华为 nova 16 全场景发布会推出儿童智能手表、专业运动腕表等穿戴新品。单一发布对整体回收市场影响有限。",
+              "date": "6月1日",
+              "source": "华为官网",
+              "url": "https://consumer.huawei.com/cn/press/events/",
+              "credibility": "high"
+            },
+            {
+              "tag": "yellow",
+              "title": "Apple Watch 与华为手表新品对决，国补后 1200 元起",
+              "desc": "华为和苹果在智能手表持续推新，国补加持下最低 1200 元起。新机价格下探可能压低二手智能手表回收价。",
+              "date": "上半年",
+              "source": "新浪 / 腾讯新闻",
+              "url": "",
+              "credibility": "high"
+            }
+          ]
+        },
+        "camera": {
+          "icon": "📷",
+          "name": "摄影器材",
+          "highlight": "split",
+          "highlightText": "⚖ 严重分化",
+          "items": [
+            {
+              "tag": "green",
+              "title": "微单全面取代单反成市场主流",
+              "desc": "2026 年影像器材市场已完成从单反到微单的全面迭代，轻量化、高画质、强视频、AI 智能拍摄成主流。微单新品热销对二手微单残值有支撑。",
+              "date": "2026年",
+              "source": "头条 / 知乎",
+              "url": "https://zhuanlan.zhihu.com/p/1996869466722686775",
+              "credibility": "high"
+            },
+            {
+              "tag": "red",
+              "title": "单反相机价值体系持续崩塌",
+              "desc": "佳能 5D4 回收价跌至 3500-4500 元（首发 19999 元），保值率 20%；尼康 D850 保值率 28%；2026 Q1 单反出货量同比腰斩。",
+              "date": "5-6月",
+              "source": "CIPA / 百家号",
+              "url": "",
+              "credibility": "mid"
+            },
+            {
+              "tag": "yellow",
+              "title": "618 微单集体降价促销",
+              "desc": "京东 618 微单相机迎来集中降价，部分爆款跌至历史新低。新机降价对二手微单形成压力。",
+              "date": "6月16-18日",
+              "source": "知乎",
+              "url": "",
+              "credibility": "mid"
+            },
+            {
+              "tag": "yellow",
+              "title": "尼康推出 35mm f/1.2 镜头",
+              "desc": "尼康史上首款 35mm f/1.2 镜头发布。高端镜头新品对同类二手镜头残值有锚定支撑。",
+              "date": "6月",
+              "source": "太平洋科技",
+              "url": "",
+              "credibility": "high"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

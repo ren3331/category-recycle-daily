@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>品类回收日报</title>
+<meta property="og:title" content="品类回收日报">
+<meta property="og:description" content="7大品类回收市场每日情报：新品发布、降价促销、回收价格变动">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --canvas-night: #000000;
+  --canvas-night-soft: #0a0a0a;
+  --on-primary: #ffffff;
+  --on-primary-mute: #f0f0fa;
+  --ink: #000000;
+  --ink-mute: #5a5a5f;
+  --hair-line-on-dark: #3a3a3f;
+  --hair-line-on-light: #e0e0e8;
+  --canvas-cool: #f0f0fa;
+  --canvas-light: #ffffff;
+  --sent-green: #22c55e;
+  --sent-red: #ef4444;
+  --sent-yellow: #eab308;
+  --sent-green-dim: rgba(34,197,94,0.25);
+  --sent-red-dim: rgba(239,68,68,0.25);
+  --sent-yellow-dim: rgba(234,179,8,0.25);
+  --sp-xxs: 4px; --sp-xs: 8px; --sp-sm: 12px; --sp-md: 16px;
+  --sp-lg: 18px; --sp-xl: 24px; --sp-xxl: 32px; --sp-huge: 48px;
+  --r-xs: 4px; --r-sm: 8px; --r-pill: 32px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', 'Arial Narrow', Arial, sans-serif;
+  background: var(--canvas-night); color: var(--on-primary);
+  line-height: 1.5; letter-spacing: 0.32px;
+  min-height: 100vh; display: flex; overflow: hidden;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 260px; min-width: 260px; height: 100vh;
+  background: var(--canvas-night);
+  border-right: 1px solid var(--hair-line-on-dark);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.sidebar-header { padding: var(--sp-xl) var(--sp-xl) var(--sp-md); border-bottom: 1px solid var(--hair-line-on-dark); }
+.sidebar-header h2 {
+  font-size: 13px; font-weight: 700;
+  letter-spacing: 1.17px; line-height: 0.94;
+  color: var(--on-primary);
+}
+.sidebar-header .sub {
+  font-size: 12px; font-weight: 400;
+  letter-spacing: 0.5px; line-height: 2.0;
+  color: var(--ink-mute); margin-top: var(--sp-xs);
+}
+.sidebar-list { flex:1; overflow-y: auto; padding: 0; }
+.sidebar-list::-webkit-scrollbar { width: 1px; }
+.sidebar-list::-webkit-scrollbar-thumb { background: var(--hair-line-on-dark); }
+.day-item {
+  display: flex; align-items: center; gap: var(--sp-md);
+  padding: var(--sp-md) var(--sp-xl);
+  border-bottom: 1px solid var(--hair-line-on-dark);
+  cursor: pointer; transition: background 0.12s;
+  border-left: 2px solid transparent;
+}
+.day-item:hover { background: var(--canvas-night-soft); }
+.day-item.active { background: var(--canvas-night-soft); border-left-color: var(--on-primary); }
+.day-item .day-date { font-size: 14px; font-weight: 700; letter-spacing: 0.5px; }
+.day-item .day-week { font-size: 12px; font-weight: 400; letter-spacing: 0.5px; color: var(--ink-mute); }
+.day-item .day-info { flex: 1; }
+.day-item .day-label { font-size: 11px; font-weight: 400; letter-spacing: 0.5px; color: var(--on-primary-mute); margin-top: 2px; }
+.day-item .day-count { font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: var(--ink-mute); }
+.sidebar-footer {
+  padding: var(--sp-md) var(--sp-xl);
+  border-top: 1px solid var(--hair-line-on-dark);
+  font-size: 13px; font-weight: 400; line-height: 1.5;
+  letter-spacing: 0; color: var(--ink-mute);
+}
+
+/* MAIN */
+.main { flex: 1; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+
+/* TOPBAR */
+.topbar {
+  border-bottom: 1px solid var(--hair-line-on-dark);
+  padding: var(--sp-xl) var(--sp-xxl); flex-shrink: 0;
+}
+.topbar-title {
+  font-size: 42px; font-weight: 700;
+  line-height: 1.25; letter-spacing: 2px;
+}
+.topbar-date {
+  font-size: 13px; font-weight: 400;
+  letter-spacing: 0.5px;
+  color: var(--ink-mute); margin-top: var(--sp-xs); line-height: 2.0;
+}
+.topbar-meta {
+  display: flex; gap: var(--sp-md); margin: var(--sp-lg) 0 0;
+  font-size: 12px; font-weight: 400;
+  letter-spacing: 0.5px; color: var(--ink-mute);
+}
+.topbar-meta span { border: 1px solid var(--hair-line-on-dark); padding: var(--sp-xxs) var(--sp-sm); border-radius: var(--r-xs); }
+
+/* FILTER BUTTONS */
+.filter-section { margin-top: var(--sp-lg); padding-top: var(--sp-md); border-top: 1px solid var(--hair-line-on-dark); }
+.filter-row { display: flex; align-items: center; gap: var(--sp-xs); margin-bottom: var(--sp-xs); flex-wrap: wrap; }
+.filter-label {
+  font-size: 12px; font-weight: 400;
+  letter-spacing: 0.5px;
+  color: var(--ink-mute); min-width: 48px; padding-right: var(--sp-xs);
+}
+.btn {
+  padding: var(--sp-xs) var(--sp-md);
+  border: 1px solid var(--on-primary); border-radius: var(--r-pill);
+  background: transparent; color: var(--on-primary); cursor: pointer;
+  font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 13px; font-weight: 700; letter-spacing: 1px;
+  line-height: 0.94;
+  transition: background 0.12s, color 0.12s; white-space: nowrap;
+}
+.btn:hover { background: var(--on-primary); color: var(--canvas-night); }
+.btn.active { background: var(--on-primary); color: var(--canvas-night); }
+.btn-sentiment { border-color: var(--hair-line-on-dark); color: var(--ink-mute); }
+.btn-sentiment:hover { border-color: var(--on-primary); color: var(--on-primary); background: transparent; }
+.btn-sentiment.active-green { border-color: var(--sent-green); color: var(--sent-green); background: var(--sent-green-dim); }
+.btn-sentiment.active-green:hover { background: var(--sent-green); color: var(--canvas-night); }
+.btn-sentiment.active-red { border-color: var(--sent-red); color: var(--sent-red); background: var(--sent-red-dim); }
+.btn-sentiment.active-red:hover { background: var(--sent-red); color: var(--canvas-night); }
+.btn-sentiment.active-yellow { border-color: var(--sent-yellow); color: var(--sent-yellow); background: var(--sent-yellow-dim); }
+.btn-sentiment.active-yellow:hover { background: var(--sent-yellow); color: var(--canvas-night); }
+.btn-reset { border-color: var(--hair-line-on-dark); color: var(--ink-mute); }
+.btn-reset:hover { border-color: var(--on-primary); color: var(--on-primary); }
+
+/* CONTENT */
+.content-scroll { flex: 1; overflow-y: auto; padding: var(--sp-xl) var(--sp-xxl) var(--sp-huge); }
+.content-scroll::-webkit-scrollbar { width: 1px; }
+.content-scroll::-webkit-scrollbar-thumb { background: var(--hair-line-on-dark); }
+
+/* SUMMARY STATS */
+.summary-row {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px; background: var(--hair-line-on-dark);
+  border: 1px solid var(--hair-line-on-dark); margin-bottom: var(--sp-xxl);
+}
+.summary-card { background: var(--canvas-night); padding: var(--sp-xl) var(--sp-lg); text-align: left; }
+.summary-card .count {
+  font-size: 60px; font-weight: 700;
+  line-height: 1.2; letter-spacing: 1.2px;
+}
+.summary-card .label {
+  font-size: 12px; font-weight: 400;
+  letter-spacing: 0.5px;
+  color: var(--ink-mute); line-height: 2.0; margin-top: var(--sp-xxs);
+}
+.summary-card .count.c-green { color: var(--sent-green); }
+.summary-card .count.c-red { color: var(--sent-red); }
+.summary-card .count.c-yellow { color: var(--sent-yellow); }
+.summary-card .count.c-white { color: var(--on-primary); }
+
+/* CATEGORY */
+.category { margin-bottom: var(--sp-lg); border: 1px solid var(--hair-line-on-dark); }
+.category.hidden { display: none; }
+.category-header {
+  display: flex; align-items: center; gap: var(--sp-md);
+  padding: var(--sp-lg) var(--sp-xl);
+  border-bottom: 1px solid var(--hair-line-on-dark);
+  cursor: pointer; transition: background 0.12s;
+}
+.category-header:hover { background: var(--canvas-night-soft); }
+.category-icon {
+  font-size: 20px; width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--hair-line-on-dark); border-radius: var(--r-xs); flex-shrink: 0;
+}
+.category-title {
+  font-size: 16px; font-weight: 700;
+  letter-spacing: 0.32px; flex: 1;
+}
+.category-highlight {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.5px;
+  line-height: 0.94;
+  padding: var(--sp-xs) var(--sp-md); border-radius: var(--r-pill); border: 1px solid;
+}
+.category-highlight.best { border-color: var(--sent-green); color: var(--sent-green); }
+.category-highlight.worst { border-color: var(--sent-red); color: var(--sent-red); }
+.category-badges { display: flex; gap: var(--sp-xs); }
+.badge {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.5px;
+  padding: var(--sp-xxs) var(--sp-sm); border: 1px solid; border-radius: var(--r-xs);
+}
+.badge-g { border-color: var(--sent-green); color: var(--sent-green); }
+.badge-r { border-color: var(--sent-red); color: var(--sent-red); }
+.badge-y { border-color: var(--sent-yellow); color: var(--sent-yellow); }
+
+/* NEWS ITEMS */
+.news-list { padding: 0; }
+.news-item {
+  padding: var(--sp-md) var(--sp-xl);
+  border-bottom: 1px solid var(--hair-line-on-dark);
+  display: flex; gap: var(--sp-md); align-items: flex-start;
+  transition: background 0.12s;
+}
+.news-item:last-child { border-bottom: none; }
+.news-item:hover { background: var(--canvas-night-soft); }
+.news-item.hidden { display: none; }
+.news-dot { width: 8px; height: 8px; border-radius: 9999px; flex-shrink: 0; margin-top: 7px; }
+.news-dot.dot-green { background: var(--sent-green); }
+.news-dot.dot-red { background: var(--sent-red); }
+.news-dot.dot-yellow { background: var(--sent-yellow); }
+.news-body { flex: 1; min-width: 0; }
+.news-body .title { font-size: 16px; font-weight: 700; letter-spacing: 0.32px; margin-bottom: var(--sp-xxs); }
+.news-body .title a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--hair-line-on-dark); transition: border-color 0.12s; }
+.news-body .title a:hover { border-bottom-color: var(--on-primary); }
+.news-body .desc { font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--ink-mute); line-height: 1.7; }
+.news-meta {
+  display: flex; gap: var(--sp-md); margin-top: var(--sp-xs);
+  font-size: 12px; font-weight: 400; letter-spacing: 0.5px; color: var(--ink-mute);
+  align-items: center; flex-wrap: wrap;
+}
+.news-meta span { padding: 2px 0; }
+.news-meta .source-link { color: var(--sent-green); text-decoration: none; font-size: 11px; letter-spacing: 0.3px; transition: opacity 0.12s; }
+.news-meta .source-link:hover { opacity: 0.7; }
+.credibility-high { color: var(--sent-green) !important; }
+.credibility-mid { color: var(--sent-yellow) !important; }
+
+/* EMPTY / ERROR */
+.empty-state { text-align: center; padding: var(--sp-huge) var(--sp-xl); color: var(--ink-mute); }
+.empty-state .text { font-size: 13px; font-weight: 400; letter-spacing: 0.5px; line-height: 2.0; }
+.empty-state small { letter-spacing: 0; font-size: 13px; }
+.btn-file {
+  margin-top: var(--sp-md); padding: var(--sp-sm) var(--sp-xl);
+  border: 1px solid var(--on-primary); border-radius: var(--r-pill);
+  background: transparent; color: var(--on-primary); cursor: pointer;
+  font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 13px; font-weight: 700; letter-spacing: 1px;
+  transition: background 0.12s, color 0.12s;
+}
+.btn-file:hover { background: var(--on-primary); color: var(--canvas-night); }
+.error-detail { font-size: 11px; color: var(--sent-red); margin-top: var(--sp-sm); max-width: 400px; margin-left: auto; margin-right: auto; word-break: break-all; }
+
+/* FOOTER */
+.footer {
+  padding: var(--sp-xxl) var(--sp-xl);
+  border-top: 1px solid var(--hair-line-on-dark);
+  font-size: 13px; font-weight: 400; letter-spacing: 0; color: var(--ink-mute); flex-shrink: 0;
+}
+.footer strong { color: var(--on-primary-mute); font-weight: 700; }
+.footer a { color: var(--on-primary); text-decoration: none; border-bottom: 1px solid var(--hair-line-on-dark); transition: border-color 0.12s; }
+.footer a:hover { border-bottom-color: var(--on-primary); }
+
+@media (max-width: 1100px) { .topbar-title { font-size: 36px; } .summary-card .count { font-size: 48px; } }
+@media (max-width: 900px) {
+  .sidebar { width: 220px; min-width: 220px; }
+  .summary-row { grid-template-columns: repeat(2, 1fr); }
+  .topbar-title { font-size: 28px; }
+  .summary-card .count { font-size: 36px; }
+}
+@media (max-width: 700px) {
+  .sidebar { display: none; }
+  .topbar { padding: var(--sp-md) var(--sp-lg); }
+  .topbar-title { font-size: 24px; letter-spacing: 0.96px; }
+  .content-scroll { padding: var(--sp-md) var(--sp-lg) var(--sp-xxl); }
+  .summary-card .count { font-size: 28px; }
+  .summary-row { grid-template-columns: repeat(2, 1fr); }
+  .category-header { padding: var(--sp-sm) var(--sp-md); }
+  .news-item { padding: var(--sp-sm) var(--sp-md); }
+}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <div class="sidebar-header">
+    <h2>每日报告</h2>
+    <div class="sub">点击日期查看当日情报</div>
+  </div>
+  <div class="sidebar-list" id="sidebar-list"></div>
+  <div class="sidebar-footer">最近更新<br><span id="footer-update">--</span></div>
+</div>
+
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-title" id="main-title">品类回收日报</div>
+    <div class="topbar-date" id="main-date">加载中...</div>
+    <div class="topbar-meta" id="main-meta"></div>
+    <div class="filter-section">
+      <div class="filter-row">
+        <span class="filter-label">品类</span>
+        <button class="btn btn-cat active" onclick="filterCategory('all', this)">全部</button>
+        <button class="btn btn-cat" onclick="filterCategory('phone', this)">手机</button>
+        <button class="btn btn-cat" onclick="filterCategory('tablet', this)">平板</button>
+        <button class="btn btn-cat" onclick="filterCategory('laptop', this)">笔记本</button>
+        <button class="btn btn-cat" onclick="filterCategory('game', this)">游戏机</button>
+        <button class="btn btn-cat" onclick="filterCategory('earphone', this)">耳机</button>
+        <button class="btn btn-cat" onclick="filterCategory('watch', this)">手表</button>
+        <button class="btn btn-cat" onclick="filterCategory('camera', this)">摄影器材</button>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">情绪</span>
+        <button class="btn btn-sentiment" onclick="filterSentiment('green', this)">利好</button>
+        <button class="btn btn-sentiment" onclick="filterSentiment('red', this)">利空</button>
+        <button class="btn btn-sentiment" onclick="filterSentiment('yellow', this)">中性</button>
+        <button class="btn btn-reset" onclick="resetAll()">重置</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-scroll" id="content-scroll">
+    <div class="empty-state" id="empty-state" style="display:none;">
+      <div class="text">当日暂无数据</div>
+    </div>
+    <div class="empty-state" id="fallback-state" style="display:none;">
+      <div class="text" id="fallback-text">数据加载失败<br><small>请选择 data.json 文件</small></div>
+      <div id="fallback-detail"></div>
+      <div style="margin-top:12px;">
+        <button class="btn-file" onclick="document.getElementById('file-input').click()">选择数据文件（data.json）</button>
+        <input type="file" id="file-input" accept=".json" style="display:none;" onchange="loadFromFile(event)">
+      </div>
+      <div style="margin-top:12px;">
+        <button class="btn-file" onclick="startLocalServer()">启动本地服务器</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <strong>声明</strong>：已剔除AI生成内容，价格数据仅参考正规财经媒体，不构成投资建议。
+    实时回收报价：
+    <a href="https://www.zhuanzhuan.com" target="_blank">转转</a> ·
+    <a href="https://www.aihuishou.com" target="_blank">爱回收</a> ·
+    <a href="https://paipai.jd.com" target="_blank">京东拍拍</a>
+  </div>
+</div>
+
+<script>
+/* ===== 内嵌数据（部署时自动更新） ===== */
+var INLINE_DATA = {"lastUpdate":"2026-06-16T22:00:00+08:00","reports":[{"date":"2026-06-16","weekday":"周二","label":"618核心期","categories":{"game":{"icon":"🎮","name":"游戏机","highlight":"best","highlightText":"⬆ 最利好","items":[{"tag":"green","title":"PS5、Switch 2 官方涨价","desc":"任天堂5月8日宣布 Switch 2 涨价政策，维持供不应求；PS5 进入生命周期后半程价格坚挺。主机涨价直接提升二手回收价值。","date":"6月6日","source":"中国经营网 / 新浪财经","url":"https://www.cb.com.cn/index/show/bzyc/cv/cv135283131643","credibility":"high"},{"tag":"green","title":"618 游戏机不打价格战，三巨头集体缺席降价","desc":"索尼、微软、任天堂均未对主机开展 618 官方促销，仅配件和游戏有折扣。无新机降价压力，二手价格有强力支撑。","date":"6月1日","source":"搜狐 / 新浪","url":"","credibility":"high"},{"tag":"yellow","title":"Switch 初代十年仍年销 380 万台","desc":"截至 2026 年 3 月，初代 Switch 发售满十年，全年销量仍达 380 万台。存量市场庞大，二手流通活跃。","date":"截至3月","source":"新浪财经","url":"","credibility":"high"}]},"camera":{"icon":"📷","name":"摄影器材","highlight":"worst","highlightText":"⬇ 严重分化","items":[{"tag":"red","title":"单反相机价值体系崩塌：5D4 保值率仅 20%","desc":"佳能 5D4 回收价跌至 3500-4500 元（首发 19999 元）；尼康 D850 仅 28% 保值率。2026 Q1 单反出货量同比腰斩。","date":"5-6月","source":"CIPA / 百家号","url":"","credibility":"mid"},{"tag":"green","title":"无反镜头保值率 68%，特殊焦段供不应求","desc":"无反镜头整体保值率 65%-72%，远高于单反镜头 20%-40%。索尼 E 卡口特殊焦段镜头二手价格坚挺。","date":"2026年","source":"CIPA / 什么值得买","url":"","credibility":"mid"},{"tag":"yellow","title":"索尼 A7R VI 发布，AI 对焦 + 计算摄影成新标杆","desc":"搭载 BIONZ XR2 处理器，AI 对焦深度融合计算摄影。高端新机定价维持高位，对索尼旧款残值有锚定支撑。","date":"2026年","source":"腾讯新闻 / 新浪","url":"","credibility":"high"},{"tag":"green","title":"佳能 EOS R6 Mark III 上市即热销","desc":"新品热销且定价高，对同品牌旧款无反机身残值形成支撑。","date":"2026年","source":"行业数据","url":"","credibility":"mid"}]},"phone":{"icon":"📱","name":"手机","highlight":null,"highlightText":null,"items":[{"tag":"red","title":"618 国补启动，手机品类三重优惠叠加","desc":"6月16日20:00 - 6月18日24:00，国补15% + 平台券 + 以旧换新，单件最高补贴500元。新机大幅降价短期压低二手需求。","date":"6月16-18日","source":"京东 / 天猫官方","url":"","credibility":"high"},{"tag":"green","title":"部分旧机型回收价逆势上涨","desc":"受 AI 芯片产能挤占、换机周期延长至43个月等影响，iPhone 14系列、华为 Mate 50系列回收价结构性上涨。","date":"6月","source":"什么值得买","url":"","credibility":"mid"},{"tag":"yellow","title":"全球手机出货量预计下降 8.4%","desc":"Gartner 预测2026年全球出货量下降8.4%，IDC预测降幅12.9%。市场萎缩但换机周期拉长，双向影响。","date":"2026年","source":"36氪转引 Gartner / IDC","url":"","credibility":"high"},{"tag":"yellow","title":"魅族退出手机市场，荣耀涨价，vivo换帅","desc":"行业格局变动：魅族确认退出手机业务；荣耀主力机型上调售价；vivo完成换帅。荣耀涨价利好其旧机回收。","date":"2026年","source":"36氪","url":"","credibility":"high"}]},"tablet":{"icon":"📋","name":"平板电脑","highlight":null,"highlightText":null,"items":[{"tag":"red","title":"6月三款重磅平板新品集中发布","desc":"华为 MatePad Pro Max（生产力旗舰）、联想拯救者 Y900（游戏性能）、一加平板3 Pro同期发布；OPPO Pad 6于6月3日首销（国补后2804元起）。密集上市加剧旧款贬值。","date":"6月","source":"百度文库 / 中关村在线","url":"","credibility":"mid"},{"tag":"red","title":"618 平板集体降价","desc":"多款2026年度热销平板迎来历史调价，部分爆款直降数百至千元。新机降价全面压低二手平板回收价。","date":"6月16-18日","source":"知乎 / 什么值得买","url":"","credibility":"high"}]},"laptop":{"icon":"💻","name":"笔记本","highlight":null,"highlightText":null,"items":[{"tag":"red","title":"618 笔记本全价位段降价","desc":"覆盖轻薄本与游戏本，惠普、华硕、联想、荣耀、ROG、机械革命等多品牌参与。新机促销全面压低二手回收价。","date":"6月16-18日","source":"什么值得买","url":"","credibility":"high"},{"tag":"red","title":"苹果 MacBook Neo 发布，入门价 4599元冲击二手市场","desc":"首款搭载 A18 Pro 芯片的入门级 MacBook，仅4599元起。超低价新 MacBook 冲击二手 Mac 市场，尤其是 Intel 旧款。","date":"3月（持续影响）","source":"太平洋科技","url":"","credibility":"high"}]},"earphone":{"icon":"🎧","name":"耳机","highlight":null,"highlightText":null,"items":[{"tag":"yellow","title":"2026上半年耳机市场竞争白热化，TOP10榜单出炉","desc":"中关村在线发布6月耳机综合排行榜，涵盖降噪/音质/续航多维度。TWS市场百元至旗舰价位均有新品。","date":"6月","source":"中关村在线","url":"","credibility":"high"},{"tag":"yellow","title":"5月多款2026新款耳机发布","desc":"涵盖百元入门到旗舰价位5款机型，聚焦主动降噪和续航升级。耳机品类迭代快但单价低，回收市场关注度不高。","date":"5月","source":"什么值得买","url":"","credibility":"mid"}]},"watch":{"icon":"⌚","name":"智能手表","highlight":null,"highlightText":null,"items":[{"tag":"yellow","title":"荣耀手表 6 Plus 6月热推","desc":"荣耀手表6 Plus成为6月最受关注的智能手表新品之一。单一新品对整体回收市场影响有限。","date":"6月11日","source":"CSDN","url":"","credibility":"mid"},{"tag":"yellow","title":"Apple Watch与华为手表新品对决，国补后1200元起","desc":"华为和苹果持续推新，国补加持下最低1200元起。新机价格下探可能压低二手智能手表回收价。","date":"上半年","source":"新浪 / 腾讯新闻","url":"","credibility":"high"}]}}},{"date":"2026-06-16","weekday":"周二","label":"618收官48h","categories":{"phone":{"icon":"📱","name":"手机","highlight":"worst","highlightText":"⬇ 严重利空","items":[{"tag":"red","title":"618 终极 48 小时开闸，国补 + 平台券 + 以旧换新三重叠加","desc":"6月16日 20:00 — 6月18日 24:00，625 亿国补最后一轮放量，平台红包三倍加码。苹果、华为、小米等品牌部分机型叠加国补后直降 2000 元。新机价格历史低位。","date":"6月16-18日","source":"腾讯新闻 / 新浪财经","url":"https://news.qq.com/rain/a/20260614A03LWO00","credibility":"high"},{"tag":"yellow","title":"iPhone 17 系列霸榜 618 销量 TOP10 冠亚季","desc":"iPhone 17 系列包揽京东 618 手机销量榜前三，国产机型占据 7 席（荣耀/iQOO/红米），华为仅一款进前十。高端 iPhone 销量高对旧款残值有支撑。","date":"5月19日","source":"网易","url":"https://m.163.com/dy/article/KT9N0ED50530RMN7.html","credibility":"high"},{"tag":"green","title":"中高端旧机回收价结构性上涨","desc":"受 AI 芯片产能挤占、换机周期延长至43个月等影响，iPhone 14 系列、华为 Mate 50 系列、小米 13 系列回收价结构性上涨。","date":"6月","source":"什么值得买","url":"","credibility":"mid"},{"tag":"yellow","title":"行业格局变动：魅族退场、荣耀涨价、vivo换帅","desc":"魅族确认退出手机业务；荣耀主力机型上调售价；vivo 完成换帅并立项 Vlog 相机。荣耀涨价利好其旧机回收。","date":"2026年","source":"36氪","url":"https://www.36kr.com/p/3705612084032009","credibility":"high"}]},"tablet":{"icon":"📋","name":"平板电脑","highlight":null,"highlightText":null,"items":[{"tag":"red","title":"6月三款重磅平板新品集中发布","desc":"华为 MatePad Pro Max（6月1日发布，生产力旗舰）、联想拯救者 Y900（游戏性能）、一加平板 3 Pro 同期发布；OPPO Pad 6 于 6月3日首销（国补后 2804 元起）。新品密集上市加剧旧款贬值。","date":"6月","source":"知乎 / 中关村在线","url":"https://www.zhihu.com/tardis/zm/art/514303258","credibility":"high"},{"tag":"red","title":"京东 618 平板集体降价","desc":"多款 2026 年度热销平板迎来历史调价，部分爆款直降数百至千元。新机降价全面压低二手平板回收价。","date":"6月16-18日","source":"知乎","url":"","credibility":"mid"},{"tag":"yellow","title":"华为下半年推小尺寸平板","desc":"数码博主透露华为计划于今年下半年推出一款全新小尺寸平板电脑。对当前回收市场影响有限。","date":"6月7日","source":"中关村在线","url":"https://pad.zol.com.cn/more/3_3026.shtml","credibility":"mid"}]},"laptop":{"icon":"💻","name":"笔记本","highlight":"worst","highlightText":"⬇ 全面利空","items":[{"tag":"red","title":"618 笔记本全价位段降价（终极 48 小时）","desc":"6月16-18日，惠普/华硕/联想/荣耀/ROG/机械革命等品牌笔记本叠加国补、平台券、品牌让利三重优惠，部分爆款跌至历史冰点价。","date":"6月16-18日","source":"什么值得买 / 腾讯新闻","url":"https://post.smzdm.com/p/arze44mz/","credibility":"high"},{"tag":"red","title":"苹果 MacBook Neo 持续冲击二手 Mac 市场","desc":"首款搭载 A18 Pro 芯片的入门级 MacBook，售价 4599 元起，采用手机芯片取代传统 M 系列。超低价 MacBook 冲击二手 Mac 市场，尤其是 Intel 旧款 MacBook。","date":"3月（持续影响）","source":"太平洋科技","url":"","credibility":"high"},{"tag":"yellow","title":"厂商嘴上喊涨，618 实打实降价","desc":"凤凰网科技评论指出，年初手机和电脑厂商纷纷预告涨价，但到 618 又集体大幅降价促销。舆论层面不利于回收价预期。","date":"6月15日","source":"凤凰网","url":"https://tech.ifeng.com/c/8ty4sVEDyAw","credibility":"high"}]},"game":{"icon":"🎮","name":"游戏机","highlight":"best","highlightText":"⬆ 最利好","items":[{"tag":"green","title":"四厂商集体涨价：PS5/Switch 2/Xbox/Steam Deck 全线调价","desc":"索尼、微软、任天堂、Valve 先后宣布上调 PS5、Xbox Series X/S、Switch 2、Steam Deck 等游戏硬件价格。新机涨价直接提升二手回收价值。","date":"6月6日","source":"腾讯新闻 / 新浪财经","url":"https://news.qq.com/rain/a/20260606A01HMJ00","credibility":"high"},{"tag":"green","title":"618 游戏机不打价格战，三巨头集体缺席降价","desc":"索尼、微软、任天堂均未对主机产品开展 618 官方促销，仅配件和游戏软件有折扣。无新机降价压力，二手价格强力支撑。","date":"6月1日","source":"腾讯新闻","url":"https://news.qq.com/rain/a/20260601A06LVL00","credibility":"high"},{"tag":"yellow","title":"Switch 2 累计销量 1986 万台，软件 4871 万份","desc":"任天堂财报披露截至 2026 年 3 月 31 日财年 Switch 2 主机销量 1986 万台，软件 4871 万份。Switch 2 持续热销，二手流通活跃。","date":"截至3月","source":"腾讯新闻","url":"https://news.qq.com/rain/a/20260601A06LVL00","credibility":"high"},{"tag":"yellow","title":"索尼预警：PS5 进入生命周期后段，2026 财年销量将继续下滑","desc":"截至 2026 年 3 月，PS5 全球累计出货 9370 万台，较 PS4 同期低 42%；索尼官方预计 2026 财年硬件销量进一步下滑。后期阶段对二手价格是利好（新品停产预期）。","date":"5月","source":"头条 / 新浪财经","url":"","credibility":"high"}]},"earphone":{"icon":"🎧","name":"耳机","highlight":null,"highlightText":null,"items":[{"tag":"yellow","title":"华为 6月全场景发布会：FreeClip 2 典藏版耳夹耳机","desc":"华为 nova 16 系列及全场景新品发布会一口气推出 7 大品类新品，包括 FreeClip 2 典藏版耳夹耳机。单一新品发布对回收市场影响有限。","date":"6月1日","source":"华为官网","url":"https://consumer.huawei.com/cn/press/events/","credibility":"high"},{"tag":"yellow","title":"2026 上半年耳机市场竞争白热化","desc":"TWS 市场百元至旗舰价位均有新品，中关村在线发布 6 月耳机综合排行榜 TOP10。耳机回收市场体量小，价格影响有限。","date":"6月","source":"中关村在线","url":"","credibility":"high"}]},"watch":{"icon":"⌚","name":"智能手表","highlight":null,"highlightText":null,"items":[{"tag":"yellow","title":"全球智能手表出货突破 2.8 亿台，中国占比超 35%","desc":"2026 年智能手表市场进入高度细分与功能专业化阶段，全球出货量突破 2.8 亿台，中国市场占比超过 35%。存量持续扩大，二手流通基础好。","date":"2026年","source":"新浪 / 搜狐","url":"https://k.sina.cn/article_7857141524_1d452771401902xogs.html","credibility":"high"},{"tag":"yellow","title":"华为 6月全场景发布会：儿童智能手表、专业运动腕表","desc":"华为 nova 16 全场景发布会推出儿童智能手表、专业运动腕表等穿戴新品。单一发布对整体回收市场影响有限。","date":"6月1日","source":"华为官网","url":"https://consumer.huawei.com/cn/press/events/","credibility":"high"},{"tag":"yellow","title":"Apple Watch 与华为手表新品对决，国补后 1200 元起","desc":"华为和苹果在智能手表持续推新，国补加持下最低 1200 元起。新机价格下探可能压低二手智能手表回收价。","date":"上半年","source":"新浪 / 腾讯新闻","url":"","credibility":"high"}]},"camera":{"icon":"📷","name":"摄影器材","highlight":"split","highlightText":"⚖ 严重分化","items":[{"tag":"green","title":"微单全面取代单反成市场主流","desc":"2026 年影像器材市场已完成从单反到微单的全面迭代，轻量化、高画质、强视频、AI 智能拍摄成主流。微单新品热销对二手微单残值有支撑。","date":"2026年","source":"头条 / 知乎","url":"https://zhuanlan.zhihu.com/p/1996869466722686775","credibility":"high"},{"tag":"red","title":"单反相机价值体系持续崩塌","desc":"佳能 5D4 回收价跌至 3500-4500 元（首发 19999 元），保值率 20%；尼康 D850 保值率 28%；2026 Q1 单反出货量同比腰斩。","date":"5-6月","source":"CIPA / 百家号","url":"","credibility":"mid"},{"tag":"yellow","title":"618 微单集体降价促销","desc":"京东 618 微单相机迎来集中降价，部分爆款跌至历史新低。新机降价对二手微单形成压力。","date":"6月16-18日","source":"知乎","url":"","credibility":"mid"},{"tag":"yellow","title":"尼康推出 35mm f/1.2 镜头","desc":"尼康史上首款 35mm f/1.2 镜头发布。高端镜头新品对同类二手镜头残值有锚定支撑。","date":"6月","source":"太平洋科技","url":"","credibility":"high"}]}}}]};
+
+var allData = null;
+var currentReport = null;
+var activeCategory = 'all';
+var activeSentiment = null;
+
+/* ===== LOAD DATA ===== */
+function loadData() {
+  console.log('[日报] loadData() 被调用，当前协议:', window.location.protocol);
+  // 优先使用内嵌数据（部署版本直接用这个，不需要 fetch）
+  if (INLINE_DATA && INLINE_DATA.reports && INLINE_DATA.reports.length > 0) {
+    console.log('[日报] 使用内嵌数据，报告数:', INLINE_DATA.reports.length);
+    allData = INLINE_DATA;
+    renderSidebar();
+    updateFooter();
+    switchDay(allData.reports.length - 1);
+    hideAllEmpty();
+    return;
+  }
+  // 如果没有内嵌数据，尝试 fetch data.json（本地开发用）
+  fetch('data.json?t=' + Date.now())
+    .then(function(r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    })
+    .then(function(json) {
+      allData = json;
+      renderSidebar();
+      updateFooter();
+      if (allData.reports && allData.reports.length > 0) switchDay(allData.reports.length - 1);
+      hideAllEmpty();
+    })
+    .catch(function(e) {
+      showFallback('无法加载数据：' + e.message);
+    });
+}
+
+function hideAllEmpty() {
+  document.getElementById('empty-state').style.display = 'none';
+  document.getElementById('fallback-state').style.display = 'none';
+}
+
+function showFallback(msg) {
+  document.getElementById('empty-state').style.display = 'none';
+  var el = document.getElementById('fallback-state');
+  el.style.display = '';
+  var textEl = document.getElementById('fallback-text');
+  if (msg) {
+    textEl.innerHTML = '数据加载失败<br><small>' + esc(msg) + '</small>';
+  } else if (window.location.protocol === 'file:') {
+    textEl.innerHTML = '本地文件模式<br><small>请选择 data.json 文件，或点击「启动本地服务器」</small>';
+  } else {
+    textEl.innerHTML = '数据加载失败<br><small>请选择 data.json 文件</small>';
+  }
+}
+
+function loadFromFile(event) {
+  var file = event.target.files[0]; if (!file) return;
+  console.log('[日报] 从文件加载:', file.name);
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      allData = JSON.parse(e.target.result);
+      console.log('[日报] 文件解析成功，报告数:', allData.reports ? allData.reports.length : 0);
+      renderSidebar(); updateFooter();
+      document.getElementById('fallback-state').style.display = 'none';
+      if (allData.reports && allData.reports.length > 0) switchDay(allData.reports.length - 1);
+    } catch(ex) { alert('JSON解析错误: ' + ex.message); }
+  };
+  reader.readAsText(file);
+}
+
+function startLocalServer() {
+  alert('请手动启动本地服务器：\n\n1. 双击 start-server.bat\n2. 等待浏览器自动打开\n3. 如果未自动打开，手动访问 http://localhost:8080/dashboard.html');
+}
+
+/* ===== SIDEBAR ===== */
+function renderSidebar() {
+  var list = document.getElementById('sidebar-list'); list.innerHTML = '';
+  if (!allData || !allData.reports) return;
+  for (var i = 0; i < allData.reports.length; i++) {
+    var r = allData.reports[i];
+    var totalItems = countItems(r.categories);
+    var div = document.createElement('div');
+    div.className = 'day-item' + (i === allData.reports.length - 1 ? ' active' : '');
+    div.innerHTML = '<div class="day-info"><div class="day-date">' + esc(r.date) + '</div>' +
+      '<div class="day-week">' + esc(r.weekday || '') + '</div>' +
+      (r.label ? '<div class="day-label">' + esc(r.label) + '</div>' : '') +
+      '</div><span class="day-count">' + totalItems + '条</span>';
+    div.onclick = (function(idx) { return function() { switchDay(idx); }; })(i);
+    list.appendChild(div);
+  }
+}
+
+function countItems(cats) {
+  if (!cats) return 0;
+  var c = 0, keys = Object.keys(cats);
+  for (var i = 0; i < keys.length; i++) { if (cats[keys[i]] && cats[keys[i]].items) c += cats[keys[i]].items.length; }
+  return c;
+}
+
+/* ===== SWITCH DAY ===== */
+function switchDay(index) {
+  var items = document.querySelectorAll('.day-item');
+  for (var i = 0; i < items.length; i++) items[i].classList.toggle('active', i === index);
+  currentReport = allData.reports[index];
+  renderContent();
+  resetFiltersSilent();
+}
+
+/* ===== RENDER CONTENT ===== */
+function renderContent() {
+  var container = document.getElementById('content-scroll');
+  var old = container.querySelector('.summary-row'); if (old) old.remove();
+  var oldCats = container.querySelectorAll('.category'); for (var i = 0; i < oldCats.length; i++) oldCats[i].remove();
+
+  if (!currentReport) { document.getElementById('empty-state').style.display = ''; return; }
+  hideAllEmpty();
+
+  document.getElementById('main-date').textContent =
+    currentReport.date + '  ' + (currentReport.weekday || '') + (currentReport.label ? '  ·  ' + currentReport.label : '');
+
+  var cats = currentReport.categories || {};
+  var catOrder = ['game','camera','phone','tablet','laptop','earphone','watch'];
+  var ordered = [];
+  for (var o = 0; o < catOrder.length; o++) { if (cats[catOrder[o]]) ordered.push(catOrder[o]); }
+
+  var g=0, r=0, y=0, catCount=0;
+  var html = '';
+
+  for (var n = 0; n < ordered.length; n++) {
+    var key = ordered[n];
+    var cat = cats[key];
+    var items = cat.items || [];
+    if (items.length === 0) continue;
+    catCount++;
+
+    for (var m = 0; m < items.length; m++) {
+      if (items[m].tag === 'green') g++;
+      else if (items[m].tag === 'red') r++;
+      else if (items[m].tag === 'yellow') y++;
+    }
+
+    var bg=0, br=0, by=0;
+    for (var p = 0; p < items.length; p++) {
+      if (items[p].tag === 'green') bg++;
+      else if (items[p].tag === 'red') br++;
+      else if (items[p].tag === 'yellow') by++;
+    }
+
+    var hlHtml = '';
+    if (cat.highlight === 'best') hlHtml = '<span class="category-highlight best">' + esc(cat.highlightText || '⬆ 最利好') + '</span>';
+    if (cat.highlight === 'worst') hlHtml = '<span class="category-highlight worst">' + esc(cat.highlightText || '⬇ 最利空') + '</span>';
+
+    var bdHtml = '';
+    if (bg > 0) bdHtml += '<span class="badge badge-g">' + bg + ' 利好</span>';
+    if (br > 0) bdHtml += '<span class="badge badge-r">' + br + ' 利空</span>';
+    if (by > 0) bdHtml += '<span class="badge badge-y">' + by + ' 中性</span>';
+
+    html += '<div class="category" data-cat="' + key + '">' +
+      '<div class="category-header" onclick="toggleCat(this)">' +
+      '<span class="category-icon">' + esc(cat.icon || '') + '</span>' +
+      '<span class="category-title">' + esc(cat.name || key) + '</span>' +
+      hlHtml + '<div class="category-badges">' + bdHtml + '</div></div><div class="news-list">';
+
+    for (var q = 0; q < items.length; q++) {
+      var item = items[q];
+      var dotClass = item.tag === 'green' ? 'dot-green' : item.tag === 'red' ? 'dot-red' : 'dot-yellow';
+      var credClass = item.credibility === 'high' ? 'credibility-high' : item.credibility === 'mid' ? 'credibility-mid' : '';
+      var credText = item.credibility === 'high' ? '高可信' : item.credibility === 'mid' ? '中可信' : '';
+
+      var titleHtml = '';
+      if (item.url && item.url.trim() !== '') {
+        titleHtml = '<a href="' + esc(item.url) + '" target="_blank" rel="noopener">' + esc(item.title) + '</a>';
+      } else {
+        titleHtml = esc(item.title);
+      }
+
+      var metaHtml = '';
+      if (item.date) metaHtml += '<span>' + esc(item.date) + '</span>';
+      if (item.source) {
+        if (item.url && item.url.trim() !== '') {
+          metaHtml += '<span style="margin-left:2px;"><a href="' + esc(item.url) + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--hair-line-on-dark);transition:border-color 0.12s;">' + esc(item.source) + '</a></span>';
+        } else {
+          metaHtml += '<span style="margin-left:2px;">' + esc(item.source) + '</span>';
+        }
+      }
+      if (credText) {
+        metaHtml += '<span class="' + credClass + '" style="margin-left:4px;">' + credText + '</span>';
+      }
+
+      html += '<div class="news-item" data-tag="' + item.tag + '" data-cat="' + key + '">' +
+        '<span class="news-dot ' + dotClass + '"></span>' +
+        '<div class="news-body"><div class="title">' + titleHtml + '</div>' +
+        '<div class="desc">' + esc(item.desc) + '</div>' +
+        '<div class="news-meta">' + metaHtml + '</div></div></div>';
+    }
+    html += '</div></div>';
+  }
+
+  var summaryDiv = document.createElement('div');
+  summaryDiv.className = 'summary-row';
+  summaryDiv.innerHTML =
+    '<div class="summary-card"><div class="count c-green" id="cnt-green">' + g + '</div><div class="label">利好</div></div>' +
+    '<div class="summary-card"><div class="count c-red" id="cnt-red">' + r + '</div><div class="label">利空</div></div>' +
+    '<div class="summary-card"><div class="count c-yellow" id="cnt-yellow">' + y + '</div><div class="label">中性</div></div>' +
+    '<div class="summary-card"><div class="count c-white" id="cnt-cat">' + catCount + '</div><div class="label">品类</div></div>';
+  container.insertBefore(summaryDiv, container.firstChild);
+
+  var wrapper = document.createElement('div');
+  wrapper.innerHTML = html;
+  while (wrapper.firstChild) container.appendChild(wrapper.firstChild);
+
+  applyFilters();
+}
+
+/* ===== FILTERS ===== */
+function filterCategory(cat, btn) {
+  activeCategory = cat;
+  var btns = document.querySelectorAll('.btn-cat');
+  for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
+  if (btn) btn.classList.add('active');
+  applyFilters();
+}
+
+function filterSentiment(tag, btn) {
+  if (activeSentiment === tag) {
+    activeSentiment = null;
+    var s = document.querySelectorAll('.btn-sentiment');
+    for (var i = 0; i < s.length; i++) s[i].classList.remove('active-green','active-red','active-yellow');
+  } else {
+    activeSentiment = tag;
+    var s2 = document.querySelectorAll('.btn-sentiment');
+    for (var j = 0; j < s2.length; j++) s2[j].classList.remove('active-green','active-red','active-yellow');
+    if (btn) {
+      if (tag === 'green') btn.classList.add('active-green');
+      else if (tag === 'red') btn.classList.add('active-red');
+      else if (tag === 'yellow') btn.classList.add('active-yellow');
+    }
+  }
+  applyFilters();
+}
+
+function applyFilters() {
+  var items = document.querySelectorAll('.news-item');
+  for (var i = 0; i < items.length; i++) {
+    var item = items[i];
+    var catMatch = (activeCategory === 'all' || item.getAttribute('data-cat') === activeCategory);
+    var tagMatch = (!activeSentiment || item.getAttribute('data-tag') === activeSentiment);
+    item.classList.toggle('hidden', !(catMatch && tagMatch));
+  }
+  var cats = document.querySelectorAll('.category');
+  for (var j = 0; j < cats.length; j++) {
+    var vis = cats[j].querySelectorAll('.news-item:not(.hidden)');
+    cats[j].classList.toggle('hidden', vis.length === 0);
+  }
+  var g=0, r=0, y=0;
+  var visItems = document.querySelectorAll('.news-item:not(.hidden)');
+  for (var k = 0; k < visItems.length; k++) {
+    var t = visItems[k].getAttribute('data-tag');
+    if (t === 'green') g++; else if (t === 'red') r++; else if (t === 'yellow') y++;
+  }
+  var cg = document.getElementById('cnt-green'); if (cg) cg.textContent = g;
+  var cr = document.getElementById('cnt-red'); if (cr) cr.textContent = r;
+  var cy = document.getElementById('cnt-yellow'); if (cy) cy.textContent = y;
+}
+
+function resetAll() {
+  activeCategory = 'all'; activeSentiment = null;
+  var btns = document.querySelectorAll('.btn-cat');
+  for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
+  btns[0].classList.add('active');
+  var s = document.querySelectorAll('.btn-sentiment');
+  for (var j = 0; j < s.length; j++) s[j].classList.remove('active-green','active-red','active-yellow');
+  applyFilters();
+}
+
+function resetFiltersSilent() {
+  activeCategory = 'all'; activeSentiment = null;
+  var btns = document.querySelectorAll('.btn-cat');
+  for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
+  btns[0].classList.add('active');
+  var s = document.querySelectorAll('.btn-sentiment');
+  for (var j = 0; j < s.length; j++) s[j].classList.remove('active-green','active-red','active-yellow');
+}
+
+function toggleCat(header) {
+  var list = header.nextElementSibling;
+  if (list.style.display === 'none') list.style.display = '';
+  else list.style.display = 'none';
+}
+
+function updateFooter() {
+  var el = document.getElementById('footer-update');
+  if (allData && allData.lastUpdate) el.textContent = allData.lastUpdate.replace('T', ' ').slice(0, 16);
+}
+
+function esc(s) {
+  if (!s) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  console.log('[日报] DOMContentLoaded 触发');
+  loadData();
+});
+</script>
+</body>
+</html>
